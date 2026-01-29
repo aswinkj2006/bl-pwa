@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0891b2">
+  <title>Catalogue - BlueLoop</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <div class="container">
+    <h1>Product Catalogue</h1>
+    <p style="margin-bottom: 2rem;">Explore our range of sustainable products made from recycled river plastic.</p>
+
+    <div class="filter-buttons" id="category-filters"></div>
+
+    <div class="card-grid" id="products-grid"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let currentCategory = 'All';
+
+    function renderFilters() {
+      const container = document.getElementById('category-filters');
+      
+      categories.forEach(category => {
+        const button = document.createElement('button');
+        button.className = 'filter-btn';
+        button.textContent = category;
+        button.dataset.category = category;
+        
+        if (category === currentCategory) {
+          button.classList.add('active');
+        }
+        
+        button.addEventListener('click', () => {
+          currentCategory = category;
+          renderFilters();
+          renderProducts();
+        });
+        
+        container.appendChild(button);
+      });
+    }
+
+    function renderProducts() {
+      const container = document.getElementById('products-grid');
+      container.innerHTML = '';
+      
+      const filteredProducts = getProductsByCategory(currentCategory);
+
+      filteredProducts.forEach(product => {
+        const card = document.createElement('a');
+        card.href = `product.html?id=${product.id}`;
+        card.className = 'card product-card';
+        card.innerHTML = `
+          <div class="product-image"></div>
+          <h3 class="product-name">${product.name}</h3>
+          <p class="product-meta">
+            <span class="badge">${product.plasticKg} kg plastic used</span>
+          </p>
+          <p style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 0.5rem;">
+            ${product.category}
+          </p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFilters();
+      renderProducts();
+    });
+  </script>
+</body>
+</html>

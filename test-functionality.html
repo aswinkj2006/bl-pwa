@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Functionality Tests - BlueLoop</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .test-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    .test-group {
+      background: white;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .test-item {
+      padding: 0.75rem;
+      margin: 0.5rem 0;
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pass { background: #d1fae5; color: #065f46; }
+    .fail { background: #fee2e2; color: #991b1b; }
+    .test-status {
+      font-weight: bold;
+      font-size: 1.2em;
+    }
+    .test-button {
+      margin: 0.5rem 0.5rem 0.5rem 0;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 4px;
+      background: var(--color-primary);
+      color: white;
+      cursor: pointer;
+    }
+    .test-button:hover {
+      background: var(--color-primary-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="test-container">
+    <h1>🧪 BlueLoop Functionality Tests</h1>
+    <p>Interactive testing suite for all PWA features</p>
+
+    <div class="test-group">
+      <h2>📦 Data Module Tests</h2>
+      <div id="data-tests"></div>
+    </div>
+
+    <div class="test-group">
+      <h2>🎨 UI Component Tests</h2>
+      <div id="ui-tests"></div>
+    </div>
+
+    <div class="test-group">
+      <h2>🔗 Navigation Tests</h2>
+      <div id="nav-tests"></div>
+      <div>
+        <button class="test-button" onclick="window.location.href='index.html'">Go to Home</button>
+        <button class="test-button" onclick="window.location.href='catalogue.html'">Go to Catalogue</button>
+        <button class="test-button" onclick="window.location.href='impact.html'">Go to Impact</button>
+      </div>
+    </div>
+
+    <div class="test-group">
+      <h2>💬 Modal Tests</h2>
+      <div id="modal-tests"></div>
+      <button class="test-button" onclick="testModal()">Test Modal</button>
+    </div>
+
+    <div class="test-group">
+      <h2>📱 PWA Tests</h2>
+      <div id="pwa-tests"></div>
+    </div>
+
+    <div class="test-group">
+      <h2>📊 Summary</h2>
+      <div id="summary"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let totalTests = 0;
+    let passedTests = 0;
+
+    function addTestResult(containerId, testName, passed, details = '') {
+      totalTests++;
+      if (passed) passedTests++;
+      
+      const container = document.getElementById(containerId);
+      const div = document.createElement('div');
+      div.className = `test-item ${passed ? 'pass' : 'fail'}`;
+      div.innerHTML = `
+        <span>${testName}${details ? ': ' + details : ''}</span>
+        <span class="test-status">${passed ? '✓' : '✗'}</span>
+      `;
+      container.appendChild(div);
+    }
+
+    function runTests() {
+      addTestResult('data-tests', 'Products array loaded', 
+        typeof products !== 'undefined' && products.length > 0, 
+        `${products.length} products`);
+      
+      addTestResult('data-tests', 'Impact stats loaded', 
+        typeof impactStats !== 'undefined' && impactStats.totalPlastic > 0,
+        `${impactStats.totalPlastic} kg plastic`);
+      
+      addTestResult('data-tests', 'Categories loaded',
+        typeof categories !== 'undefined' && categories.length === 6,
+        categories.join(', '));
+      
+      const testProduct = getProductById('p1');
+      addTestResult('data-tests', 'getProductById function',
+        testProduct && testProduct.name === 'Eco Bricks',
+        testProduct ? testProduct.name : 'Not found');
+      
+      const featured = getFeaturedProducts();
+      addTestResult('data-tests', 'getFeaturedProducts function',
+        featured.length === 3,
+        `${featured.length} featured products`);
+      
+      const construction = getProductsByCategory('Construction');
+      addTestResult('data-tests', 'getProductsByCategory function',
+        construction.length > 0,
+        `${construction.length} construction products`);
+      
+      const allProducts = getProductsByCategory('All');
+      addTestResult('data-tests', 'Category "All" returns all products',
+        allProducts.length === products.length,
+        `${allProducts.length} products`);
+
+      addTestResult('ui-tests', 'formatNumber utility',
+        formatNumber(12450) === '12.5K',
+        `12450 → ${formatNumber(12450)}`);
+      
+      addTestResult('ui-tests', 'formatCurrency utility',
+        formatCurrency(500).includes('500'),
+        `500 → ${formatCurrency(500)}`);
+      
+      const nav = document.querySelector('.bottom-nav');
+      addTestResult('ui-tests', 'Bottom navigation rendered',
+        nav !== null,
+        nav ? `${nav.children.length} nav items` : 'Not found');
+      
+      const activeNav = document.querySelector('.nav-item.active');
+      addTestResult('ui-tests', 'Active navigation state',
+        activeNav !== null,
+        activeNav ? 'Active item highlighted' : 'No active item');
+
+      addTestResult('nav-tests', 'getCurrentPage function',
+        typeof getCurrentPage === 'function',
+        `Current page: ${getCurrentPage()}`);
+      
+      addTestResult('nav-tests', 'NAV_ITEMS defined',
+        Array.isArray(NAV_ITEMS) && NAV_ITEMS.length === 5,
+        `${NAV_ITEMS.length} navigation items`);
+
+      addTestResult('modal-tests', 'showModal function exists',
+        typeof showModal === 'function');
+      
+      addTestResult('modal-tests', 'closeModal function exists',
+        typeof closeModal === 'function');
+
+      addTestResult('pwa-tests', 'Service Worker support',
+        'serviceWorker' in navigator,
+        navigator.serviceWorker ? 'Supported' : 'Not supported');
+      
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistration().then(registration => {
+          addTestResult('pwa-tests', 'Service Worker registered',
+            registration !== undefined,
+            registration ? registration.scope : 'Not registered');
+          updateSummary();
+        });
+      }
+
+      fetch('manifest.json')
+        .then(response => response.json())
+        .then(manifest => {
+          addTestResult('pwa-tests', 'Manifest file loaded',
+            manifest.name && manifest.short_name,
+            manifest.short_name);
+          
+          addTestResult('pwa-tests', 'Manifest has icons',
+            manifest.icons && manifest.icons.length > 0,
+            `${manifest.icons.length} icons`);
+          
+          updateSummary();
+        })
+        .catch(error => {
+          addTestResult('pwa-tests', 'Manifest file loaded', false, error.message);
+          updateSummary();
+        });
+
+      setTimeout(updateSummary, 1000);
+    }
+
+    function testModal() {
+      try {
+        showModal('Test Modal', 'This is a test modal. Click outside or the close button to close it.');
+        addTestResult('modal-tests', 'Modal opened successfully', true);
+        setTimeout(() => {
+          const modal = document.getElementById('modal');
+          const isVisible = modal && modal.classList.contains('active');
+          addTestResult('modal-tests', 'Modal is visible', isVisible);
+          updateSummary();
+        }, 100);
+      } catch (error) {
+        addTestResult('modal-tests', 'Modal opened successfully', false, error.message);
+        updateSummary();
+      }
+    }
+
+    function updateSummary() {
+      const summary = document.getElementById('summary');
+      const percentage = totalTests > 0 ? Math.round((passedTests / totalTests) * 100) : 0;
+      const status = percentage === 100 ? '✅ All tests passed!' : 
+                    percentage >= 80 ? '⚠️ Most tests passed' : 
+                    '❌ Several tests failed';
+      
+      summary.innerHTML = `
+        <div style="text-align: center; padding: 1rem;">
+          <h3 style="margin-bottom: 1rem;">${status}</h3>
+          <div style="font-size: 2rem; font-weight: bold; color: var(--color-primary);">
+            ${passedTests} / ${totalTests}
+          </div>
+          <div style="margin-top: 0.5rem;">
+            ${percentage}% Pass Rate
+          </div>
+        </div>
+      `;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(runTests, 500);
+    });
+  </script>
+</body>
+</html>

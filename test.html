@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlueLoop - Test Suite</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .test-section {
+      margin: 2rem 0;
+      padding: 1.5rem;
+      background: white;
+      border-radius: 8px;
+      border-left: 4px solid var(--color-primary);
+    }
+    .test-result {
+      padding: 0.5rem;
+      margin: 0.5rem 0;
+      border-radius: 4px;
+    }
+    .test-pass {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    .test-fail {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .test-info {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>BlueLoop - Test Suite</h1>
+    <p>Automated testing for functionality and responsive design</p>
+
+    <div id="test-results"></div>
+
+    <div class="test-section">
+      <h2>Manual Tests</h2>
+      <ul>
+        <li><a href="index.html">Home Page</a></li>
+        <li><a href="catalogue.html">Catalogue Page</a></li>
+        <li><a href="product.html?id=p1">Product Detail (Valid ID)</a></li>
+        <li><a href="product.html?id=invalid">Product Detail (Invalid ID)</a></li>
+        <li><a href="product.html">Product Detail (No ID)</a></li>
+        <li><a href="impact.html">Impact Page</a></li>
+        <li><a href="support.html">Support Page</a></li>
+        <li><a href="about.html">About Page</a></li>
+      </ul>
+    </div>
+
+    <div class="test-section">
+      <h2>Viewport Testing</h2>
+      <p>Current Viewport: <strong id="viewport-size"></strong></p>
+      <p>Recommended test sizes:</p>
+      <ul>
+        <li>Mobile: 375x667 (iPhone)</li>
+        <li>Tablet: 768x1024 (iPad)</li>
+        <li>Desktop: 1280x720+</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const results = document.getElementById('test-results');
+
+    function addTest(name, passed, message) {
+      const div = document.createElement('div');
+      div.className = `test-result ${passed ? 'test-pass' : 'test-fail'}`;
+      div.innerHTML = `<strong>${passed ? '✓' : '✗'} ${name}</strong><br>${message}`;
+      results.appendChild(div);
+    }
+
+    function addInfo(message) {
+      const div = document.createElement('div');
+      div.className = 'test-result test-info';
+      div.innerHTML = message;
+      results.appendChild(div);
+    }
+
+    addInfo('<strong>Running Tests...</strong>');
+
+    setTimeout(() => {
+      addTest(
+        'Data Module', 
+        typeof products !== 'undefined' && products.length > 0,
+        `Products loaded: ${products ? products.length : 0} items`
+      );
+
+      addTest(
+        'Impact Stats',
+        typeof impactStats !== 'undefined' && impactStats.totalPlastic > 0,
+        `Total plastic: ${impactStats ? impactStats.totalPlastic : 0} kg`
+      );
+
+      addTest(
+        'Categories',
+        typeof categories !== 'undefined' && categories.length === 6,
+        `Categories: ${categories ? categories.join(', ') : 'None'}`
+      );
+
+      addTest(
+        'Utility Functions',
+        typeof formatNumber === 'function' && typeof formatCurrency === 'function',
+        'formatNumber and formatCurrency are available'
+      );
+
+      addTest(
+        'Navigation Module',
+        typeof initNavigation === 'function',
+        'Navigation initialization function exists'
+      );
+
+      const navElement = document.querySelector('.bottom-nav');
+      addTest(
+        'Navigation Rendered',
+        navElement !== null,
+        navElement ? `Navigation has ${navElement.children.length} items` : 'Navigation not found'
+      );
+
+      addTest(
+        'Service Worker Support',
+        'serviceWorker' in navigator,
+        navigator.serviceWorker ? 'Browser supports service workers' : 'Not supported'
+      );
+
+      const testProduct = getProductById('p1');
+      addTest(
+        'Get Product By ID',
+        testProduct !== undefined && testProduct.name === 'Eco Bricks',
+        testProduct ? `Found: ${testProduct.name}` : 'Product not found'
+      );
+
+      const featuredProducts = getFeaturedProducts();
+      addTest(
+        'Featured Products',
+        featuredProducts.length === 3,
+        `Found ${featuredProducts.length} featured products`
+      );
+
+      const constructionProducts = getProductsByCategory('Construction');
+      addTest(
+        'Category Filtering',
+        constructionProducts.length > 0,
+        `Found ${constructionProducts.length} construction products`
+      );
+
+      addTest(
+        'Format Number',
+        formatNumber(12450) === '12.5K',
+        `formatNumber(12450) = ${formatNumber(12450)}`
+      );
+
+      addTest(
+        'Format Currency',
+        formatCurrency(500).includes('500'),
+        `formatCurrency(500) = ${formatCurrency(500)}`
+      );
+
+      addInfo('<strong>Tests Complete!</strong>');
+    }, 500);
+
+    function updateViewportSize() {
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      document.getElementById('viewport-size').textContent = `${width}x${height}`;
+      
+      let deviceType = 'Unknown';
+      if (width < 768) deviceType = 'Mobile';
+      else if (width < 1024) deviceType = 'Tablet';
+      else deviceType = 'Desktop';
+      
+      document.getElementById('viewport-size').textContent += ` (${deviceType})`;
+    }
+
+    updateViewportSize();
+    window.addEventListener('resize', updateViewportSize);
+  </script>
+</body>
+</html>

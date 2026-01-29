@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0891b2">
+  <title>Support - BlueLoop</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <div class="container">
+    <section>
+      <h1>Support River Cleanup</h1>
+      <p style="font-size: 1.125rem; color: var(--color-text-light); margin-bottom: 3rem;">
+        Your contribution helps us clean rivers, recycle plastic, and create sustainable products. Every donation makes a direct impact.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="section-title">Choose Your Impact</h2>
+      <div class="donation-grid" id="donation-options"></div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Where Your Money Goes</h2>
+      <div class="card">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+          <div style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 0.5rem;">🚤</div>
+            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">50%</h3>
+            <p style="margin: 0;">River cleanup operations and equipment</p>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 0.5rem;">♻️</div>
+            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">30%</h3>
+            <p style="margin: 0;">Recycling and product manufacturing</p>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 0.5rem;">👥</div>
+            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">20%</h3>
+            <p style="margin: 0;">Community education and awareness programs</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); color: white;">
+        <h3 style="color: white; margin-bottom: 1rem;">💚 Every Contribution Matters</h3>
+        <p style="color: rgba(255, 255, 255, 0.9); margin: 0;">
+          We operate with 100% transparency. All donations are used directly for river cleanup and plastic recycling initiatives. Together, we can create a cleaner, more sustainable future.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function renderDonationOptions() {
+      const container = document.getElementById('donation-options');
+      
+      donationTiers.forEach(tier => {
+        const card = document.createElement('div');
+        card.className = 'donation-card';
+        card.innerHTML = `
+          <div class="donation-amount">${formatCurrency(tier.amount)}</div>
+          <div class="donation-impact">${tier.impact}</div>
+          <button class="btn btn-primary" style="width: 100%;">Donate Now</button>
+        `;
+        
+        const button = card.querySelector('button');
+        button.addEventListener('click', () => {
+          handleDonation(tier.amount, tier.impact);
+        });
+        
+        container.appendChild(card);
+      });
+    }
+
+    function handleDonation(amount, impact) {
+      showModal(
+        '💚 Thank You!',
+        `Your mock donation of ${formatCurrency(amount)} has been received. ${impact}. This is a demo - no actual payment has been processed.`
+      );
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDonationOptions();
+    });
+  </script>
+</body>
+</html>

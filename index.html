@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0891b2">
+  <meta name="description" content="BlueLoop - Turning River Waste into Real-World Value. Track our impact and support river cleanup initiatives.">
+  <title>Home - BlueLoop</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>BlueLoop</h1>
+      <p>Turning River Waste into Real-World Value</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">Our Impact</h2>
+      <div class="card-grid" id="impact-cards">
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Featured Products</h2>
+      <div class="card-grid" id="featured-products">
+      </div>
+    </section>
+
+    <section style="text-align: center; margin-top: 2rem;">
+      <a href="support.html" class="btn btn-primary" style="font-size: 1.125rem; padding: 1rem 2rem;">
+        Support River Cleanup
+      </a>
+    </section>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function renderImpactCards() {
+      const container = document.getElementById('impact-cards');
+      
+      const impactData = [
+        {
+          number: formatNumber(impactStats.totalPlastic),
+          label: 'Plastic Collected (kg)',
+          unit: 'kg'
+        },
+        {
+          number: formatNumber(impactStats.riversCleaned),
+          label: 'Rivers Cleaned',
+          unit: ''
+        },
+        {
+          number: formatNumber(impactStats.co2Saved),
+          label: 'CO₂ Saved (kg)',
+          unit: 'kg'
+        }
+      ];
+
+      impactData.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="impact-number">${item.number}</div>
+          <div class="impact-label">${item.label}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderFeaturedProducts() {
+      const container = document.getElementById('featured-products');
+      const featured = getFeaturedProducts();
+
+      featured.forEach(product => {
+        const card = document.createElement('a');
+        card.href = `product.html?id=${product.id}`;
+        card.className = 'card product-card';
+        card.innerHTML = `
+          <div class="product-image"></div>
+          <h3 class="product-name">${product.name}</h3>
+          <p class="product-meta">
+            <span class="badge">${product.plasticKg} kg plastic used</span>
+          </p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderImpactCards();
+      renderFeaturedProducts();
+    });
+  </script>
+</body>
+</html>
