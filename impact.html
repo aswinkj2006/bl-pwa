@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0891b2">
+  <meta name="theme-color" content="#194155">
   <title>Impact - BlueLoop</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="manifest" href="manifest.json">
@@ -12,7 +12,7 @@
   <div class="container">
     <section>
       <h1>Our Impact</h1>
-      <p style="font-size: 1.125rem; color: var(--color-text-light); margin-bottom: 3rem;">
+      <p class="text-large text-light mb-3xl">
         See how we're transforming river waste into valuable products and creating a cleaner future.
       </p>
     </section>
@@ -32,7 +32,7 @@
           <div class="process-icon">🚤</div>
           <div class="process-text">
             <h3>Collection</h3>
-            <p>Our teams collect plastic waste directly from rivers using sustainable methods.</p>
+            <p>Our teams collect floating waste directly from rivers using sustainable methods.</p>
           </div>
         </div>
 
@@ -40,7 +40,7 @@
           <div class="process-icon">♻️</div>
           <div class="process-text">
             <h3>Segregation</h3>
-            <p>Collected plastic is sorted by type, cleaned, and prepared for recycling.</p>
+            <p>Collected floating waste is sorted by type, cleaned, and prepared for recycling.</p>
           </div>
         </div>
 
@@ -48,7 +48,7 @@
           <div class="process-icon">🏭</div>
           <div class="process-text">
             <h3>Recycling</h3>
-            <p>Plastic is processed and transformed into raw material for new products.</p>
+            <p>Floating waste is processed and transformed into raw material for new products.</p>
           </div>
         </div>
 
@@ -70,33 +70,33 @@
     <section>
       <h2 class="section-title">Why It Matters</h2>
       <div class="card">
-        <ul style="list-style: none; padding: 0;">
-          <li style="padding: 1rem 0; border-bottom: 1px solid var(--color-border);">
-            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">🐟 Protecting Marine Life</h3>
-            <p style="margin: 0;">River plastic flows into oceans, threatening fish, turtles, and marine ecosystems. By removing it at the source, we protect aquatic biodiversity.</p>
+        <ul class="impact-list">
+          <li class="impact-list-item">
+            <h3>🐟 Protecting Marine Life</h3>
+            <p>River plastic flows into oceans, threatening fish, turtles, and marine ecosystems. By removing it at the source, we protect aquatic biodiversity.</p>
           </li>
-          <li style="padding: 1rem 0; border-bottom: 1px solid var(--color-border);">
-            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">💧 Clean Water Access</h3>
-            <p style="margin: 0;">Plastic pollution contaminates drinking water sources for millions. Cleaner rivers mean healthier communities.</p>
+          <li class="impact-list-item">
+            <h3>💧 Clean Water Access</h3>
+            <p>Plastic pollution contaminates drinking water sources for millions. Cleaner rivers mean healthier communities.</p>
           </li>
-          <li style="padding: 1rem 0; border-bottom: 1px solid var(--color-border);">
-            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">🌍 Reducing Carbon Footprint</h3>
-            <p style="margin: 0;">Recycling plastic saves energy and reduces CO₂ emissions compared to producing new plastic from fossil fuels.</p>
+          <li class="impact-list-item">
+            <h3>🌍 Reducing Carbon Footprint</h3>
+            <p>Recycling plastic saves energy and reduces CO₂ emissions compared to producing new plastic from fossil fuels.</p>
           </li>
-          <li style="padding: 1rem 0; border-bottom: 1px solid var(--color-border);">
-            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">♻️ Circular Economy</h3>
-            <p style="margin: 0;">We're proving that waste can be valuable. Every product closes the loop and reduces demand for virgin plastic.</p>
+          <li class="impact-list-item">
+            <h3>♻️ Circular Economy</h3>
+            <p>We're proving that waste can be valuable. Every product closes the loop and reduces demand for virgin plastic.</p>
           </li>
-          <li style="padding: 1rem 0;">
-            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">👥 Community Empowerment</h3>
-            <p style="margin: 0;">Our cleanup programs create green jobs and educate communities about sustainable waste management.</p>
+          <li class="impact-list-item">
+            <h3>👥 Community Empowerment</h3>
+            <p>Our cleanup programs create green jobs and educate communities about sustainable waste management.</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <section style="text-align: center; margin-top: 3rem;">
-      <a href="support.html" class="btn btn-primary" style="font-size: 1.125rem; padding: 1rem 2rem;">
+    <section class="text-center mt-2xl">
+      <a href="support.html" class="btn btn-primary btn-large">
         Support Our Mission
       </a>
     </section>
@@ -139,10 +139,9 @@
 
       stats.forEach(stat => {
         const card = document.createElement('div');
-        card.className = 'card';
-        card.style.textAlign = 'center';
+        card.className = 'card text-center';
         card.innerHTML = `
-          <div class="impact-number" style="color: ${stat.color};">
+          <div class="impact-number">
             ${stat.number}${stat.unit ? ' ' + stat.unit : ''}
           </div>
           <div class="impact-label">${stat.label}</div>
