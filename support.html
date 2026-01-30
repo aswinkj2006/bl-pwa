@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#194155">
+  <title>Support - BlueLoop</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <div class="container">
+    <section>
+      <h1>Support River Cleanup</h1>
+      <p class="text-large text-light mb-3xl">
+        Your contribution helps us clean rivers, recycle plastic, and create sustainable products. Every donation makes a direct impact.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="section-title">Choose Your Impact</h2>
+      <div class="donation-grid" id="donation-options"></div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Where Your Money Goes</h2>
+      <div class="card">
+        <div class="icon-grid">
+          <div class="icon-item">
+            <span class="icon-emoji">🚤</span>
+            <h3 class="mb-sm">50%</h3>
+            <p class="mb-0">River cleanup operations and equipment</p>
+          </div>
+          <div class="icon-item">
+            <span class="icon-emoji">♻️</span>
+            <h3 class="mb-sm">30%</h3>
+            <p class="mb-0">Recycling and product manufacturing</p>
+          </div>
+          <div class="icon-item">
+            <span class="icon-emoji">👥</span>
+            <h3 class="mb-sm">20%</h3>
+            <p class="mb-0">Community education and awareness programs</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card card-gradient">
+        <h3 class="mb-base">💚 Every Contribution Matters</h3>
+        <p class="text-white mb-0">
+          We operate with 100% transparency. All donations are used directly for river cleanup and plastic recycling initiatives. Together, we can create a cleaner, more sustainable future.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function renderDonationOptions() {
+      const container = document.getElementById('donation-options');
+      
+      donationTiers.forEach(tier => {
+        const card = document.createElement('div');
+        card.className = 'donation-card';
+        card.innerHTML = `
+          <div class="donation-amount">${formatCurrency(tier.amount)}</div>
+          <div class="donation-impact">${tier.impact}</div>
+          <button class="btn btn-primary btn-full-width">Donate Now</button>
+        `;
+        
+        const button = card.querySelector('button');
+        button.addEventListener('click', () => {
+          handleDonation(tier.amount, tier.impact);
+        });
+        
+        container.appendChild(card);
+      });
+    }
+
+    function handleDonation(amount, impact) {
+      showModal(
+        '💚 Thank You!',
+        `Your mock donation of ${formatCurrency(amount)} has been received. ${impact}. This is a demo - no actual payment has been processed.`
+      );
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDonationOptions();
+    });
+  </script>
+</body>
+</html>
