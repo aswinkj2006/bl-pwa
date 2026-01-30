@@ -8,168 +8,47 @@ const impactStats = {
 const products = [
   {
     id: 'p1',
-    name: 'Eco Bricks',
+    name: 'Blue Benches',
     category: 'Construction',
-    plasticKg: 5.2,
-    co2Saved: 12.3,
-    image: 'assets/product-placeholder.jpg',
-    description: 'Durable construction bricks made from 100% recycled river plastic. Perfect for sustainable building projects.',
+    plasticKg: 45,
+    co2Saved: 52,
+    image: 'assets/bench.jpeg',
+    description: 'Designed for outdoor use, the bench is water-resistant, corrosion-free, and weather-durable, making it ideal for parks, riverwalks, campuses, and public spaces.',
     featured: true,
-    usageNotes: 'Suitable for non-load-bearing walls, garden borders, and decorative structures.'
+    usageNotes: 'Perfect for seating in public areas. Easy to install and maintain.'
   },
   {
     id: 'p2',
-    name: 'River Bench',
-    category: 'Furniture',
-    plasticKg: 18.5,
-    co2Saved: 42.1,
-    image: 'assets/product-placeholder.jpg',
-    description: 'Stylish outdoor bench crafted from recycled plastic waste collected from rivers.',
+    name: 'Blue Shoe Sole Inserts',
+    category: 'Footwear',
+    plasticKg: 0.3,
+    co2Saved: 0.5,
+    image: 'assets/sole.jpeg',
+    description: 'Each BlueShoe Sole Insert is made from recycled river plastic and offers a durable, carbon-negative alternative to traditional shoe soles.',
     featured: true,
-    usageNotes: 'Weather-resistant and maintenance-free. Ideal for parks, gardens, and public spaces.'
+    usageNotes: 'Fits most shoe sizes. Provides excellent cushioning and support.'
   },
   {
     id: 'p3',
-    name: 'Garden Planter',
-    category: 'Pots & Planters',
-    plasticKg: 2.8,
-    co2Saved: 6.5,
-    image: 'assets/product-placeholder.jpg',
-    description: 'Beautiful planters that give new life to river plastic while nurturing your plants.',
+    name: 'Blue Sanitation Units',
+    category: 'Construction',
+    plasticKg: 10,
+    co2Saved: 13,
+    image: 'assets/toilets.jpeg',
+    description: 'Each BlueSanitation unit offers a durable, carbon-negative alternative to traditional ceramic urinals.',
     featured: true,
-    usageNotes: 'Drainage holes included. Perfect for indoor and outdoor use.'
+    usageNotes: 'Easy to install. Suitable for public restrooms and outdoor events.'
   },
   {
     id: 'p4',
-    name: 'Storage Bins',
-    category: 'Utility',
-    plasticKg: 3.5,
-    co2Saved: 8.2,
-    image: 'assets/product-placeholder.jpg',
-    description: 'Heavy-duty storage containers made from cleaned and recycled river plastic.',
-    featured: false,
-    usageNotes: 'Stackable design. Available in multiple sizes.'
-  },
-  {
-    id: 'p5',
-    name: 'Eco Tiles',
+    name: 'Blue Tiles',
     category: 'Construction',
-    plasticKg: 4.1,
-    co2Saved: 9.8,
-    image: 'assets/product-placeholder.jpg',
+    plasticKg: 3,
+    co2Saved: 2,
+    image: 'assets/tiles.jpg',
     description: 'Decorative tiles for floors and walls, made entirely from recycled plastic waste.',
     featured: false,
-    usageNotes: 'Easy to install. Water-resistant and durable.'
-  },
-  {
-    id: 'p6',
-    name: 'Outdoor Table',
-    category: 'Furniture',
-    plasticKg: 22.3,
-    co2Saved: 51.2,
-    image: 'assets/product-placeholder.jpg',
-    description: 'Sturdy outdoor dining table that transforms river waste into functional furniture.',
-    featured: false,
-    usageNotes: 'UV-resistant. Seats up to 6 people.'
-  },
-  {
-    id: 'p7',
-    name: 'Hanging Pots',
-    category: 'Pots & Planters',
-    plasticKg: 1.5,
-    co2Saved: 3.4,
-    image: 'assets/product-placeholder.jpg',
-    description: 'Lightweight hanging planters perfect for vertical gardens and balconies.',
-    featured: false,
-    usageNotes: 'Includes hanging chains. Set of 3.'
-  },
-  {
-    id: 'p8',
-    name: 'Utility Buckets',
-    category: 'Utility',
-    plasticKg: 2.2,
-    co2Saved: 5.1,
-    image: 'assets/product-placeholder.jpg',
-    description: 'Multi-purpose buckets for household and industrial use.',
-    featured: false,
-    usageNotes: 'Chemical-resistant. Capacity: 20 liters.'
-  },
-  {
-    id: 'p9',
-    name: 'Decorative Bowls',
-    category: 'Handicrafts',
-    plasticKg: 0.8,
-    co2Saved: 1.9,
-    image: 'assets/product-placeholder.jpg',
-    description: 'Handcrafted decorative bowls showcasing the beauty of upcycled plastic.',
-    featured: false,
-    usageNotes: 'Each piece is unique. Perfect for home decor.'
-  },
-  {
-    id: 'p10',
-    name: 'Wall Art Panels',
-    category: 'Handicrafts',
-    plasticKg: 3.2,
-    co2Saved: 7.4,
-    image: 'assets/product-placeholder.jpg',
-    description: 'Artistic wall panels that turn plastic waste into stunning visual art.',
-    featured: false,
-    usageNotes: 'Custom designs available. Easy wall mounting.'
-  },
-  {
-    id: 'p11',
-    name: 'Roofing Sheets',
-    category: 'Construction',
-    plasticKg: 12.5,
-    co2Saved: 28.9,
-    image: 'assets/product-placeholder.jpg',
-    description: 'Durable roofing solution made from recycled plastic, perfect for sheds and temporary structures.',
-    featured: false,
-    usageNotes: 'Lightweight yet strong. Easy to cut and install.'
-  },
-  {
-    id: 'p12',
-    name: 'Chair Set',
-    category: 'Furniture',
-    plasticKg: 8.7,
-    co2Saved: 20.1,
-    image: 'assets/product-placeholder.jpg',
-    description: 'Set of 4 stackable chairs made from river-cleaned recycled plastic.',
-    featured: false,
-    usageNotes: 'Ergonomic design. Indoor and outdoor use.'
-  },
-  {
-    id: 'p13',
-    name: 'Vertical Garden Kit',
-    category: 'Pots & Planters',
-    plasticKg: 4.5,
-    co2Saved: 10.3,
-    image: 'assets/product-placeholder.jpg',
-    description: 'Complete vertical gardening system with modular plastic planters.',
-    featured: false,
-    usageNotes: 'Includes 12 planter modules. Easy assembly.'
-  },
-  {
-    id: 'p14',
-    name: 'Tool Organizer',
-    category: 'Utility',
-    plasticKg: 1.9,
-    co2Saved: 4.4,
-    image: 'assets/product-placeholder.jpg',
-    description: 'Wall-mounted tool organizer to keep your workspace tidy.',
-    featured: false,
-    usageNotes: 'Multiple compartments. Mounting hardware included.'
-  },
-  {
-    id: 'p15',
-    name: 'Lampshade',
-    category: 'Handicrafts',
-    plasticKg: 1.2,
-    co2Saved: 2.8,
-    image: 'assets/product-placeholder.jpg',
-    description: 'Beautiful lampshades that diffuse light through colorful recycled plastic.',
-    featured: false,
-    usageNotes: 'Available in multiple colors. Standard bulb fitting.'
+    usageNotes: 'Easy to clean. Suitable for indoor and outdoor use.'
   }
 ];
 
